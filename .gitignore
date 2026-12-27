@@ -1,0 +1,13 @@
+data/
+rollback/
+*.exe
+*.pdb
+*.sqlite*
+*.db*
+*.log
+*.json
+*.xlsx
+__pycache__/
+*.pyc
+.env
+.venv/
