@@ -60,3 +60,7 @@
 ## 参考与复用
 
 使用 [Windows 官方通知监听](https://learn.microsoft.com/en-us/windows/apps/develop/notifications/app-notifications/notification-listener)、[文件事件](https://learn.microsoft.com/en-us/dotnet/api/system.io.filesystemwatcher) 和 [pypdf](https://github.com/py-pdf/pypdf)。参考 [WinToastRelay](https://github.com/RavelloH/WinToastRelay) 的监听设计、[群务台](https://github.com/ExpertKT/notice-hub) 的任务结构与 [CyberTechRep](https://github.com/lukeyancn/CyberTechRep) 的课件组织方式，自行实现接收与分类，未复制这些仓库的应用源码或安装其客户端。
+
+## 许可证
+
+本项目由 S4kuzy0 编写的代码和文档采用 [MITNC-1.0（MIT + NO CLAUDE）](LICENSE)。第三方依赖沿用各自的许可。用户导入的课件、通知和其他资料不在本许可范围内。
