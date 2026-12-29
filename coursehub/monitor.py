@@ -1,8 +1,8 @@
 """Only live event receipts count. Historical evidence stays in a separate view."""
 from collections import deque
 import re
-from core import COURSES, norm, dedup, now
-from teams import watched
+from .core import COURSES, norm, dedup, now
+from .teams import watched
 
 def configured(source,group,settings):
     return any(r['source'] in (source,'任意') and norm(r['group'])==norm(group) for r in settings['rules'])

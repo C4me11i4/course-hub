@@ -9,7 +9,7 @@ import socket
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from runtime import HERE, Runtime, dump
+from coursehub.runtime import HERE, Runtime, dump
 
 PORT=18476
 

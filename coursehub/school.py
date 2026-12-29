@@ -5,7 +5,7 @@ from html import unescape
 from urllib.request import build_opener, HTTPRedirectHandler, Request
 import json
 import re
-from core import BJ, now
+from .core import BJ, now
 
 HOME='https://jw.scut.edu.cn/zhinan/cms/index.do'
 FEED='https://jw.scut.edu.cn/zhinan/cms/article/v2/findInformNotice.do'

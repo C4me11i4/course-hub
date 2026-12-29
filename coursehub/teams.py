@@ -2,7 +2,7 @@
 import re
 import unicodedata
 from datetime import timedelta
-from extract import _stamp, _deadline, _urls
+from .extract import _stamp, _deadline, _urls
 
 WORDS=('数学建模','数模')
 COURSE='数学建模'

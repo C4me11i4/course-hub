@@ -8,9 +8,9 @@ import threading
 import uuid
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from extract import extract
-from teams import team_notice, team_task
-from library import Library, read_text, COURSES
+from .extract import extract
+from .teams import team_notice, team_task
+from .library import Library, read_text, COURSES
 
 BJ = timezone(timedelta(hours=8))
 EXT = set("pdf ppt pptx doc docx xls xlsx txt md zip rar 7z jpg jpeg png webp mp4 csv".split())

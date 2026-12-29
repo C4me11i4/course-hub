@@ -3,7 +3,7 @@ import hashlib
 import json
 import uuid
 
-from core import now
+from .core import now
 
 
 def fingerprint(kind, row):

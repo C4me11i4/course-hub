@@ -8,9 +8,9 @@ from datetime import datetime
 from pathlib import Path
 from zipfile import is_zipfile
 
-from core import BJ, EXT
-from library import complex_slide, download_key
-from qqcache import KEEP, allowed, moment
+from .core import BJ, EXT
+from .library import complex_slide, download_key
+from .qqcache import KEEP, allowed, moment
 
 
 def plain(info):

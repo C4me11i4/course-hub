@@ -5,10 +5,7 @@ import unittest
 from pathlib import Path
 from zipfile import ZipFile
 
-if __package__:
-    from .library import Library, MAX_TEXT, read_text
-else:
-    from library import Library, MAX_TEXT, read_text
+from coursehub.library import Library, MAX_TEXT, read_text
 
 
 class MaterialTests(unittest.TestCase):

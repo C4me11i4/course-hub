@@ -5,8 +5,8 @@ import unittest
 from datetime import datetime
 from urllib.request import urlopen
 from app import Server, Handler
-from extract import _deadline
-from runtime import Runtime
+from coursehub.extract import _deadline
+from coursehub.runtime import Runtime
 
 class MonitorTests(unittest.TestCase):
     def setUp(self):

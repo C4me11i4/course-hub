@@ -3,8 +3,8 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 from app import Server, Handler
-from runtime import Runtime, HERE
-from core import notice_event,settings
+from coursehub.runtime import Runtime, HERE
+from coursehub.core import notice_event,settings
 
 class Interop(unittest.TestCase):
     def setUp(self):

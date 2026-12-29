@@ -4,10 +4,10 @@ import os
 import tempfile
 import unittest
 from datetime import datetime,timedelta
-from core import BJ,notice_event,settings
-from runtime import Runtime
-from qqcache import MAX_BYTES,exported,is_export_name
-import school
+from coursehub.core import BJ,notice_event,settings
+from coursehub.runtime import Runtime
+from coursehub.qqcache import MAX_BYTES,exported,is_export_name
+from coursehub import school
 
 class CatchupTest(unittest.TestCase):
     def setUp(self):
@@ -224,14 +224,14 @@ class SchoolTest(unittest.TestCase):
             self.assertEqual(rows[0]['id'],'article-234')
             self.assertEqual(len(list(school.candidates(rows,self.day,name))),1)
             with self.assertRaises(ValueError):school.listing(name,bad)
-        with self.patch('school.read',side_effect=AssertionError('unsafe fetch')) as read:
+        with self.patch('coursehub.school.read',side_effect=AssertionError('unsafe fetch')) as read:
             self.assertEqual(school.detail(dict(url='https://example.org/ft'+path)),{})
             read.assert_not_called()
 
     def test_scope_and_filter(self):
         for title in ('教师教学竞赛','新生选课补充说明','2026级课程安排','研究生选课','月保车辆缴费','公示奖学金名单','本科生成绩报送','提交本学期本科生课程成绩'):
             self.assertFalse(school.category(title),title)
-        with self.patch('school.read',return_value=self.title+'适用对象：五山校区、大学城校区的本科生'):
+        with self.patch('coursehub.school.read',return_value=self.title+'适用对象：五山校区、大学城校区的本科生'):
             self.assertTrue(school.detail(next(school.candidates([self.row])))['outside'])
         self.assertEqual(school.category('2025级学生体测安排'),'教学')
         self.assertEqual(school.category('全国计算机等级考试报考通知'),'考试')
@@ -250,7 +250,7 @@ class SchoolTest(unittest.TestCase):
         period='2026 年 12 月 29 日（周二）中午 13 时至 12 月 31 日（周四）下午 17 时'
         html=f'<h2>{self.title}</h2><p>网上选课将于<b>{period}</b>进行，限一门。</p>' \
              '<p>修课时间：2027年1月18日至2027年2月28日。</p>'
-        with self.patch('school.read',return_value=html):
+        with self.patch('coursehub.school.read',return_value=html):
             info=school.detail(next(school.candidates([self.row])))
         self.assertEqual(info,dict(inspected=True,starts='2026-12-29 13:00',deadline='2026-12-31 17:00'))
         self.assertEqual(school.window('选课时间：2026年12月29日(星期二)上午9时至12月31日下午5时30分。'),
@@ -286,7 +286,7 @@ class SchoolTest(unittest.TestCase):
             if name=='数学学院':return [],0
             if name=='本科生院':return [item,duplicate],2
             return [],1
-        with self.patch('school.scan_source',side_effect=result),self.patch('school.detail',return_value={}):
+        with self.patch('coursehub.school.scan_source',side_effect=result),self.patch('coursehub.school.detail',return_value={}):
             scan=school.scan(dict(items=[stale]))
         self.assertEqual(scan['success'],len(school.SOURCES)-1)
         self.assertEqual(scan['matched'],1)

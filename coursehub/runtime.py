@@ -11,16 +11,16 @@ import time
 import uuid
 from datetime import datetime
 from pathlib import Path
-from core import EXT, BJ, settings, now, dump, notice_event, Store, norm
-from monitor import Monitor
-from teams import watch_titles, watched, COURSE as TEAM_COURSE
-from qqcache import QQCache, allowed, exported, is_export_name
-from core import dedup
-import school
-import updates
-import delivery
+from .core import EXT, BJ, settings, now, dump, notice_event, Store, norm
+from .monitor import Monitor
+from .teams import watch_titles, watched, COURSE as TEAM_COURSE
+from .qqcache import QQCache, allowed, exported, is_export_name
+from .core import dedup
+from . import school
+from . import updates
+from . import delivery
 
-HERE=Path(__file__).resolve().parent
+HERE=Path(__file__).resolve().parents[1]
 RUNKEY=r'Software\Microsoft\Windows\CurrentVersion\Run'
 START_NAME='CourseHubLocal'
 

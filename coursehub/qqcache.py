@@ -7,8 +7,8 @@ import stat
 from io import StringIO
 from datetime import datetime, timedelta
 from ctypes import wintypes as wt
-from core import BJ, FILE, dedup, dump, norm
-from teams import watched, classify
+from .core import BJ, FILE, dedup, dump, norm
+from .teams import watched, classify
 
 KEEP=timedelta(days=14)
 def allowed(event,cfg):

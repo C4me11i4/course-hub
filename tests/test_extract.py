@@ -2,10 +2,7 @@ import copy
 import unittest
 from datetime import datetime, timedelta
 
-if __package__:
-    from .extract import extract
-else:
-    from extract import extract
+from coursehub.extract import extract
 
 
 def event(text, minutes=0, **kwargs):
