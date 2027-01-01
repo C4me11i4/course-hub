@@ -6,7 +6,7 @@ Turn course notices into tasks and organize lecture slides and lab materials by 
 
 Course Hub uses local rules for Chinese text and needs no cloud model or paid API. It never submits assignments, sends group messages, or downloads group attachments automatically. Group reception, course folders, history checks, university announcements, and startup at sign-in are all off by default.
 
-To replay a synthetic QQ/WeChat stream without opening any accounts or live tasks, run `python -B app.py --offline-replay demo`; use `selfcheck` to verify the archived fixtures and run 128 checks, `notice-audit` for deadline provenance, or `revision-audit` for duplicate/conflicting edits and cancellations. See [the offline diagnostic guide](tools/REPLAY.md).
+To replay a synthetic QQ/WeChat stream without opening any accounts or live tasks, run `python -B app.py --offline-replay demo`; use `selfcheck` to verify the archived fixtures and run 128 checks, `notice-audit` for deadline provenance, or `revision-audit` for duplicate/conflicting edits and cancellations. `review-demo --html` renders a static synthetic source-evidence review. For a deployed installation use the [standalone offline tool entry](tools/REPLAY.md); no live restart is needed.
 
 For public release, inspect the committed history using `python -B tools/publication_check.py` and review the full diff for private data. These diagnostics are not production changes or proof of anonymization. See the [architecture and release roadmap](docs/ARCHITECTURE-TESTING-ROADMAP.md).
 

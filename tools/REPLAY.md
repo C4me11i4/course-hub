@@ -34,3 +34,23 @@ python -B -m unittest tests.test_offline_replay
 - 同课同题另发一条、或跨平台转贴，但没有原始稳定 ID：保留待核，不创建第二个提醒，也不强行合并。没有已确认基线时，冲突候选都待核；不同课程可同时使用相同平台 ID，不互相覆盖。
 - 指向待核条目的变更链一并保留待核，跟到达顺序无关。独立事项不受牵连；已取消的项目不会靠不相干的延期消息复活。初始基线同一 ID、内容却矛盾时拒绝整组。
 - **边界**：此处是有完整批次、已验证身份/课程/出处的离线审查；一组最多 200 条，不能事后收回已发的真实提醒。无明确课程/来源映射、没有稳定 ID、同一课确实布置了两份同编号作业、多老师联合改期等情况仍需人核，不用名字、标题或语义相似度自作裁决。入口只接受随包虚构样本。独立使用还需相邻的 `tools/revision_guard.py`、`tools/revision_audit_demo.py` 和完整 v1 套件。
+
+## 接入独立开发入口：来源证据预演与发布检查
+
+在已安装 CourseHub 的工具目录（不需要替换或重启线上服务）或独立开发 checkout 根目录，可直接运行以下命令：
+
+```powershell
+python -I -S -B -X utf8 tools/replay_cli.py demo
+python -I -S -B -X utf8 tools/replay_cli.py selfcheck
+python -I -S -B -X utf8 tools/replay_cli.py notice-audit
+python -I -S -B -X utf8 tools/replay_cli.py revision-audit
+python -I -S -B -X utf8 tools/replay_cli.py review-demo
+python -I -S -B -X utf8 tools/replay_cli.py review-demo --html
+python -I -S -B -X utf8 tools/replay_cli.py release-check --repo <完整开发仓库路径>
+```
+
+review-demo 将前面两套审查连接到同一虚构来源流：经过预先核验的模拟原消息 ID、课程 ID、群/平台来源、原发布者、原发送与观测时间、明确引用。只读输出原通知、变更的前后候选、出处、拒绝原因；同份通知重放一次不产生第二个候选，改期晚到也能够按原发送顺序审查，跨课、身份不明、缺原时间或起交通知不会被当成安全变更。示例 12 条接收记录，4 条候选（含 2 条虚构基线）、1 条重复无变化、7 条待核；展示未能自动接受的原因。--html 只把静态 HTML 输出到终端；若需要文件，可由用户明确重定向。
+
+注意，`verified_source` 是演示夹具的断言，不是平台鉴权。未连接真实 QQ/微信身份提供方、未调用实际服务的 ingest、未读取课程库；此后真正接入需要平台原始 ID/发送时间的可信契约、独立授权和回滚验收。HTML 预览不带确认提交按钮，不能操作任务。
+
+release-check 只接受显式选中的 CourseHub Git 根目录，并检查候选可达提交；不接受任意数据文件路径。使用完整历史，浅克隆会阻拦。不联网、不发布、不扫描未跟踪的本机资料；规则启发式检查仍不能代替人工脱敏。

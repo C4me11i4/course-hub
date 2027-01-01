@@ -130,9 +130,21 @@ def audit(root=ROOT, head="HEAD"):
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--head", default="HEAD", help="committed candidate SHA (default HEAD)")
+    p.add_argument("--repo", type=Path, help="explicit CourseHub checkout; must be its Git root")
     args = p.parse_args(argv)
     try:
-        result = audit(head=args.head)
+        root = ROOT if args.repo is None else args.repo.resolve(strict=True)
+        if args.repo is not None:
+            # A mistaken path under some unrelated Git root must not silently
+            # expand inspection to that repository.
+            actual = Path(git(root, "rev-parse", "--show-toplevel").decode("utf-8").strip()).resolve()
+            if actual != root:
+                raise Blocked("explicit_repository_root_required")
+            names = set(git(root, "ls-tree", "-r", "--name-only", "HEAD").decode("utf-8").splitlines())
+            if not {"app.py", "coursehub/extract.py",
+                    "tools/offline-replay-1.0.0/MANIFEST.json"} <= names:
+                raise Blocked("coursehub_checkout_required")
+        result = audit(root, head=args.head)
     except Blocked as exc:
         print(json.dumps(dict(status="BLOCK", reason=str(exc))))
         return 2
