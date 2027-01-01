@@ -1,4 +1,16 @@
 """Local course assistant. Optional public enrollment feed, no scheduled scans."""
+import sys
+
+# Route diagnostics before importing any receiver, live runtime, HTTP server, or settings.
+if __name__ == "__main__" and "--offline-replay" in sys.argv[1:]:
+    if sys.argv[1] != "--offline-replay":
+        print("Use app.py --offline-replay {demo,selfcheck} without service options", file=sys.stderr)
+        raise SystemExit(2)
+    import runpy
+    from pathlib import Path
+    replay = runpy.run_path(str(Path(__file__).resolve().parent / "tools" / "replay_cli.py"))
+    raise SystemExit(replay["main"](sys.argv[2:]))
+
 import argparse
 import hmac
 import json
@@ -6,7 +18,6 @@ import logging
 from logging.handlers import RotatingFileHandler
 import os
 import socket
-import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from coursehub.runtime import HERE, Runtime, dump

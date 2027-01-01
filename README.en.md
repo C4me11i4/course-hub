@@ -6,6 +6,8 @@ Turn course notices into tasks and organize lecture slides and lab materials by 
 
 Course Hub uses local rules for Chinese text and needs no cloud model or paid API. It never submits assignments, sends group messages, or downloads group attachments automatically. Group reception, course folders, history checks, university announcements, and startup at sign-in are all off by default.
 
+To replay a synthetic QQ/WeChat stream without opening any accounts or live tasks, run `python -B app.py --offline-replay demo`; use `selfcheck` instead to verify the archived fixtures and run 128 checks. See [the offline diagnostic guide](tools/REPLAY.md).
+
 ## Start with one notice
 
 Use Windows 11 x64, Python 3.14, PowerShell 7, .NET Framework 4.8 reference assemblies, the Windows SDK, and a .NET SDK with Roslyn. The [build script](build.ps1) looks for the compiler and references in the default installation directories. Run these commands from the repository root.

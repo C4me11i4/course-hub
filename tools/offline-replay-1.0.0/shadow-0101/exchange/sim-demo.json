@@ -1,0 +1,147 @@
+{
+  "schema": "sim-shadow/v1",
+  "baseline": [
+    {
+      "id": "sim-m1",
+      "at": "2026-12-31T23:58:15+08:00",
+      "text": "Lab4 作业请明晚22:00前提交。",
+      "target": "",
+      "actor": "sim-t1",
+      "source": "sim-a",
+      "room": "sim-g1",
+      "channel": "notice"
+    },
+    {
+      "id": "sim-m2",
+      "at": "2026-12-31T23:58:15+08:00",
+      "text": "Lab3 作业请明晚22:00前提交。",
+      "target": "",
+      "actor": "sim-t1",
+      "source": "sim-b",
+      "room": "sim-g1",
+      "channel": "notice"
+    }
+  ],
+  "batches": [
+    {
+      "id": "sim-b1",
+      "messages": [
+        {
+          "id": "sim-m1",
+          "at": "2026-12-31T23:58:15+08:00",
+          "text": "Lab4 作业请明晚22:00前提交。",
+          "target": "",
+          "actor": "sim-t1",
+          "source": "sim-a",
+          "room": "sim-g1",
+          "channel": "backfill"
+        },
+        {
+          "id": "sim-m4",
+          "at": "2027-01-01T00:01:01+08:00",
+          "text": "Lab5 延期两天。",
+          "target": "sim-m3",
+          "actor": "sim-t1",
+          "source": "sim-a",
+          "room": "sim-g2",
+          "channel": "notice"
+        },
+        {
+          "id": "sim-m6",
+          "at": "2027-01-01T00:01:01+08:00",
+          "text": "Lab4 延期两天。",
+          "target": "sim-m1",
+          "actor": "sim-t1",
+          "source": "sim-a",
+          "room": "sim-g1",
+          "channel": "notice"
+        },
+        {
+          "id": "sim-m5",
+          "at": "2026-12-31T23:58:15+08:00",
+          "text": "Lab4 作业请明晚22:00前提交…",
+          "target": "",
+          "actor": "sim-t1",
+          "source": "sim-a",
+          "room": "sim-g1",
+          "channel": "notice"
+        }
+      ]
+    },
+    {
+      "id": "sim-b2",
+      "messages": [
+        {
+          "id": "sim-m3",
+          "at": "2026-12-31T23:58:15+08:00",
+          "text": "Lab5 作业请明晚22:00前提交。",
+          "target": "",
+          "actor": "sim-t1",
+          "source": "sim-a",
+          "room": "sim-g2",
+          "channel": "backfill"
+        },
+        {
+          "id": "sim-m7",
+          "at": "2027-01-02T00:02:02+08:00",
+          "text": "Lab4 延期两天。",
+          "target": "sim-m1",
+          "actor": "sim-t1",
+          "source": "sim-a",
+          "room": "sim-g1",
+          "channel": "backfill"
+        },
+        {
+          "id": "sim-m8",
+          "at": "2027-01-01T00:01:01+08:00",
+          "text": "Lab4 延期两天。",
+          "target": "sim-m1",
+          "actor": "sim-t2",
+          "source": "sim-a",
+          "room": "sim-g1",
+          "channel": "notice"
+        },
+        {
+          "id": "sim-m9",
+          "at": "2027-01-01T00:01:01+08:00",
+          "text": "Lab4 延期两天。",
+          "target": "sim-m1",
+          "actor": "sim-t1",
+          "source": "sim-b",
+          "room": "sim-g1",
+          "channel": "notice"
+        },
+        {
+          "id": "sim-m10",
+          "at": "2026-12-31T23:58:15+08:00",
+          "text": "Lab4 作业撤回。",
+          "target": "",
+          "actor": "sim-t1",
+          "source": "sim-a",
+          "room": "sim-g1",
+          "channel": "notice"
+        },
+        {
+          "id": "sim-m11",
+          "at": "2027-01-01T00:01:01+08:00",
+          "text": "Lab7 延期两天。",
+          "target": "sim-m99",
+          "actor": "sim-t1",
+          "source": "sim-a",
+          "room": "sim-g1",
+          "channel": "notice"
+        },
+        {
+          "id": "sim-m12",
+          "at": "2027-01-01T00:01:01+08:00",
+          "text": "Lab3 作业取消。",
+          "target": "sim-m2",
+          "actor": "sim-t1",
+          "source": "sim-b",
+          "room": "sim-g1",
+          "channel": "notice"
+        }
+      ]
+    }
+  ]
+}

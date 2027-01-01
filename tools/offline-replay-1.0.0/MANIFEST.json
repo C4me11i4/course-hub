@@ -1,0 +1,104 @@
+{
+  "files": {
+    "README.md": {
+      "bytes": 2732,
+      "sha256": "33990aa100a20c08701976e2a3486b4dc82257937e9dd2cf68e81876ccb13bbc"
+    },
+    "adaptive-0101/adaptive.py": {
+      "bytes": 12358,
+      "sha256": "d283795cd0c129cb5f62b8eee3423320899c2b71b823881e19b1912a6a3827b5"
+    },
+    "append-0101/append_runner.py": {
+      "bytes": 8199,
+      "sha256": "f1e3fd6bd27f2c65f18b6dfa07ef154922b3df3767fbad8bbe45464caaa0914c"
+    },
+    "append-0101/exchange/sim-tiny.json": {
+      "bytes": 259,
+      "sha256": "427d10608a8868355942103327414d3dd7687e532734638440e1e1c418b17488"
+    },
+    "append-0101/exchange/sim-tinyadd.json": {
+      "bytes": 465,
+      "sha256": "d7815d3599155e13ac63ad62a59b891e4c5824b7acb8f0545d32d95d7685ea25"
+    },
+    "coursehub/extract.py": {
+      "bytes": 46775,
+      "sha256": "4c39f48bcc02268fdb850518153a6101f1bf91db17c79eefa124a6c4c747177f"
+    },
+    "event-disk-0101/persistent.py": {
+      "bytes": 6487,
+      "sha256": "6ed37cce78197f276cc7b5e531db30b21ca22e3942eddaa84e4472f5cabd1d8c"
+    },
+    "event-disk-0101/tx_core.py": {
+      "bytes": 5156,
+      "sha256": "e26a224e0d88f145ca623a6e1d1a7fb4e012388dcc123118f96c866f9f141ac7"
+    },
+    "event-link-0101/event_link.py": {
+      "bytes": 10448,
+      "sha256": "94c7a3b94a115a6c555c8c17d2824e7dbf72465335b073055f8adfc9a432827f"
+    },
+    "guarded-0101/guarded.py": {
+      "bytes": 8564,
+      "sha256": "232663139ee2ebb3a3306a247ec3407ddfa483c36d340e6be92a0b67c60b8da8"
+    },
+    "incremental-0101/incremental.py": {
+      "bytes": 13465,
+      "sha256": "eb7ea1d29dce07ef983d806e3f86e2fe6d28975e9f181259430ca893ece52a37"
+    },
+    "preflight-0101/preflight.py": {
+      "bytes": 1869,
+      "sha256": "be1cce3f725da57cf0b77b18039ecb6bd19c22e36f04161d12686005ef917c53"
+    },
+    "requirements.txt": {
+      "bytes": 192,
+      "sha256": "6bd3492fe923031da24702b6396e573d987947554576b2df0b13f6b44f76cbe3"
+    },
+    "selfcheck.py": {
+      "bytes": 7683,
+      "sha256": "6d8027753151d60602b55f21cc79272e911bf411920fce15ba9781f2e3f5c6fe"
+    },
+    "semantic-append-0101/entry.py": {
+      "bytes": 12232,
+      "sha256": "122cf632ab63572681e6b418207d4c1a1703927cf3b306112392e7423957fe9a"
+    },
+    "semantics-0101/fiction.py": {
+      "bytes": 4980,
+      "sha256": "ba57c661e8130e507307bbd488ec083d0602324f33b28489a1464f27db786bfb"
+    },
+    "semantics-0101/semantic_map.py": {
+      "bytes": 8242,
+      "sha256": "adea156554c9513b28eba324de949335d130ee4411be4325cf8029f27190798c"
+    },
+    "shadow-0101/exchange.py": {
+      "bytes": 7925,
+      "sha256": "d7e5d978bcdafaaba7393733df39ba2c974e14a87b44842ae931e13d32467678"
+    },
+    "shadow-0101/exchange/sim-demo.json": {
+      "bytes": 3814,
+      "sha256": "853bd040ed1f7b5dd03af0bef2c5578f7a052a0662ee41946a66b9232ad16b67"
+    },
+    "shadow-0101/samples.py": {
+      "bytes": 1628,
+      "sha256": "e25af65eaf7ac831a7b359f6535bb6983d9cbaf2f5c796326ac6b128389794d9"
+    },
+    "shadow-0101/shadow.py": {
+      "bytes": 9121,
+      "sha256": "c2ff30c162d91e0364b5e10452ac1155bcaad932f42f3a07b859a663422c116c"
+    },
+    "shards-0101/shards.py": {
+      "bytes": 14882,
+      "sha256": "6e69206cd15fcb331c09993cccfc89e42c8db2004f8d1616c06391c0e5a54c17"
+    },
+    "timecheck-0101/cases.py": {
+      "bytes": 4316,
+      "sha256": "049a65c896c399ad0f1aa14e9c40aa61c5875d5693d5bb2d01e80369093a7cbf"
+    },
+    "timecheck-0101/deadline_guard.py": {
+      "bytes": 10880,
+      "sha256": "a0406e2af008ace8c288a211e3e6a826f6456fe6f985c7a877deafff46f08b19"
+    }
+  },
+  "fixture_scope": "synthetic-only",
+  "python": ">=3.11",
+  "sqlite": "JSON1",
+  "version": "1.0.0"
+}

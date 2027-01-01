@@ -11,3 +11,9 @@ __pycache__/
 *.pyc
 .env
 .venv/
+# Publish exactly the packaged synthetic fixtures and integrity manifest; keep private JSON ignored.
+!tools/offline-replay-1.0.0/MANIFEST.json
+!tools/offline-replay-1.0.0/shadow-0101/exchange/sim-demo.json
+!tools/offline-replay-1.0.0/append-0101/exchange/sim-tiny.json
+!tools/offline-replay-1.0.0/append-0101/exchange/sim-tinyadd.json
+tools/offline-replay-1.0.0/**/runs/

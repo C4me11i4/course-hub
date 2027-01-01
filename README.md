@@ -6,6 +6,8 @@
 
 任务识别使用本地中文规则，无需云端模型或付费 API。助手不会自动提交作业、发送群消息或下载群附件。新安装时，群接收、课程目录、回查、学校公告和登录自启均默认关闭。
 
+只想离线检查识别结果？运行 `python -B app.py --offline-replay demo`；不读取真实聊天或待办。[离线回放与自检说明](tools/REPLAY.md)。
+
 ## 从一条通知开始
 
 准备 Windows 11 x64、Python 3.14、PowerShell 7、.NET Framework 4.8 引用程序集、Windows SDK，以及带 Roslyn 的 .NET SDK。[构建脚本](build.ps1)按这些组件的默认安装路径查找编译器与引用。在仓库根目录运行以下命令。

@@ -1,0 +1,2 @@
+# The shipped package contains its own byte-for-byte SHA-256 manifest.
+tools/offline-replay-1.0.0/** -text whitespace=-blank-at-eof
