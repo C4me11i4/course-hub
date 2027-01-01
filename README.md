@@ -6,7 +6,7 @@
 
 任务识别使用本地中文规则，无需云端模型或付费 API。助手不会自动提交作业、发送群消息或下载群附件。新安装时，群接收、课程目录、回查、学校公告和登录自启均默认关闭。
 
-只想离线检查识别结果？运行 `python -B app.py --offline-replay demo`；不读取真实聊天或待办。[离线回放与自检说明](tools/REPLAY.md)。
+只想离线检查识别结果？运行 `python -B app.py --offline-replay demo`；不读取真实聊天或待办。转发日期和重复/改期审查另见 `notice-audit`、`revision-audit`。[离线回放与自检说明](tools/REPLAY.md)。
 
 ## 从一条通知开始
 
@@ -113,6 +113,8 @@ python -B -X utf8 app.py
 </details>
 
 在仓库根目录运行 `python -B -X utf8 -m unittest -v`。测试使用独立临时数据。Windows 目录事件测试需预先构建 `Receiver.exe`。可用 `COURSEHUB_TEST_INDEX` 指定受信任的本机教师资料索引，测试原件导入。
+
+准备公开发布前，请确保未设置真实资料索引环境变量，只使用合成测试。运行 `python -B tools/publication_check.py` 核对已提交候选的历史；它会提示意外加入的资料文件、常见凭据或身份标识，但不能代替人工脱敏审阅。即使从最新版删掉真实资料，旧提交仍可能公开。详见[研发架构、测试与发布闸门](docs/ARCHITECTURE-TESTING-ROADMAP.md)。
 
 ## 参考与许可
 
