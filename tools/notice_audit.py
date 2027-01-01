@@ -22,6 +22,7 @@ TIME_HINT = re.compile(r"[0-9一二三四五六七八九十两]+\s*[:：点时�
 NEGATIVE = re.compile(r"尚未|还未|并未|并非|不是|不(?:在.{0,16})?截止|不必|无需|取消|撤回|作废|另行通知|不会截止|未定|未确定|未明确|未公布|不能确定|不代表|并不|不算|不是最终|以.+为准")
 QUOTE = re.compile(r"转发(?:自|消息|通知|如下)|引用消息|聊天记录|原消息[:：]|原文[:：]")
 CONDITIONAL = re.compile(r"如果|假如|假设|示例|举例|例如|预计|拟于|若.+(?:则|就|截止)")
+QUESTION = re.compile(r"[?？]|(?:吗|么)\s*(?:$|[，。；！])|请问|是否|能否|是不是|对不对|有没有|求证|想问|听说|听闻")
 
 
 def _instant(raw):
@@ -70,6 +71,10 @@ def audit_notice(text, received_at, *, forwarded, original_sent_at=None, calenda
     if not isinstance(text, str) or not text.strip() or len(text) > 500:
         return hold("invalid_text")
     body = unicodedata.normalize("NFKC", text).strip()
+    # Inspect before splitting: a sentence-ending question mark is evidence,
+    # not decoration. A bare "吗" is common in chat with no trailing mark.
+    if QUESTION.search(body):
+        return hold("question_or_unverified")
     if QUOTE.search(body):
         return hold("embedded_or_nested_quote")
     if NEGATIVE.search(body) or CONDITIONAL.search(body):
