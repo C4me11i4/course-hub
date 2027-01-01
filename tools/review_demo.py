@@ -135,6 +135,8 @@ def simulate(pages):
                 entry["reason"] = "link:" + d.reason
                 continue
             root = (scope, ev.origin, d.root)
+            entry["root_key"] = "/".join(root)
+            entry["link_reason"] = d.reason
             prior = state.get(root)
             entry["before"] = dict(prior) if prior else None
             if ev.kind == "correction":

@@ -46,6 +46,7 @@ python -I -S -B -X utf8 tools/replay_cli.py notice-audit
 python -I -S -B -X utf8 tools/replay_cli.py revision-audit
 python -I -S -B -X utf8 tools/replay_cli.py review-demo
 python -I -S -B -X utf8 tools/replay_cli.py review-demo --html
+python -I -S -B -X utf8 tools/replay_cli.py transaction-demo
 python -I -S -B -X utf8 tools/replay_cli.py release-check --repo <完整开发仓库路径>
 ```
 
@@ -54,3 +55,11 @@ review-demo 将前面两套审查连接到同一虚构来源流：经过预先�
 注意，`verified_source` 是演示夹具的断言，不是平台鉴权。未连接真实 QQ/微信身份提供方、未调用实际服务的 ingest、未读取课程库；此后真正接入需要平台原始 ID/发送时间的可信契约、独立授权和回滚验收。HTML 预览不带确认提交按钮，不能操作任务。
 
 release-check 只接受显式选中的 CourseHub Git 根目录，并检查候选可达提交；不接受任意数据文件路径。使用完整历史，浅克隆会阻拦。不联网、不发布、不扫描未跟踪的本机资料；规则启发式检查仍不能代替人工脱敏。
+
+## 可撤销确认与事务演示：transaction-demo
+
+只使用上述预演的固定虚构数据和新建临时 SQLite。将拟修订/取消的稳定来源 ID、原发送时间、可信来源断言、明确原件、受影响任务 ID、旧值、新值和当下版本共同绑定到预览令牌；明确确认时重新核对链接、旧值、版本和完整审计投影。缺信任/身份、过时预览、原件不明确时拒绝。SQLite 写入、原事件消费、回执、链式审计在同一事务内提交。重复确认返回相同回执；确认失败时不残留部分写入；撤销是新的补偿事务，恢复旧值但版本单调递增，已有后续改动不得跨越撤销。
+
+该入口运行 12 个实际故障/重放场景，包括写任务后、写审计及回执后故障注入、并发写锁、另一连接确认导致过时、撤销失败、重复确认、版本恢复相同值仍拒绝旧预览。另在 unittest 中强制退出真实子进程并重新打开临时 SQLite，核对数据库自己恢复事务前快照，再重试一次。链式审计用于检查本机记录和投影一致性，未独立锚定，不防有能力重算整库历史的攻击者。没有真实可信平台身份、生产数据迁移、共享确认 UI 或生产事务，严禁以演示断言代替实际授权。
+
+源代码分发候选见 [OFFLINE-BUNDLE.md](OFFLINE-BUNDLE.md)。它不是原生接收器 EXE 或正式发布。

@@ -6,7 +6,7 @@
 
 任务识别使用本地中文规则，无需云端模型或付费 API。助手不会自动提交作业、发送群消息或下载群附件。新安装时，群接收、课程目录、回查、学校公告和登录自启均默认关闭。
 
-只想离线检查识别结果？运行 `python -B app.py --offline-replay demo`；不读取真实聊天或待办。转发日期和重复/改期审查另见 `notice-audit`、`revision-audit`，合成来源证据预演 `review-demo --html`。[现有安装可直接调用的离线工具入口](tools/REPLAY.md)。
+只想离线检查识别结果？运行 `python -B app.py --offline-replay demo`；不读取真实聊天或待办。转发日期和重复/改期审查另见 `notice-audit`、`revision-audit`，合成来源证据预演 `review-demo --html`，确认与回滚的临时数据库测试 `transaction-demo`。[现有安装可直接调用的离线工具入口](tools/REPLAY.md)。
 
 ## 从一条通知开始
 
