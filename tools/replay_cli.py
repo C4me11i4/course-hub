@@ -12,12 +12,13 @@ def main(argv):
         prog="app.py --offline-replay",
         description="Synthetic offline replay. No account, listener, notifications or task writes.",
     )
-    cli.add_argument("mode", choices=("demo", "selfcheck", "notice-audit"))
+    cli.add_argument("mode", choices=("demo", "selfcheck", "notice-audit", "revision-audit"))
     args = cli.parse_args(argv)
     command = {
         "demo": [KIT / "shadow-0101" / "shadow.py", "--dry-run", "sim-demo.json"],
         "selfcheck": [KIT / "selfcheck.py"],
         "notice-audit": [KIT.parent / "notice_audit_demo.py"],
+        "revision-audit": [KIT.parent / "revision_audit_demo.py"],
     }[args.mode]
     # The upstream kit has its own import namespaces. Never import it in the live service.
     # Keep the user's Python mutations, user site, .pth files and bytecode out of the worker.
