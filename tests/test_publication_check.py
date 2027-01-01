@@ -10,11 +10,13 @@ from tools.publication_check import audit, content_findings, path_allowed
 class PublicationCheck(unittest.TestCase):
     def test_public_artifacts_are_allowlisted(self):
         for path in ("coursehub/extract.py", "tests/test_extract.py", "docs/guide.md", "extract.py",
+                     ".github/workflows/coursehub-offline-review.yml",
                      "tools/offline-replay-1.0.0/shadow-0101/exchange/sim-demo.json"):
             self.assertTrue(path_allowed(path))
         for path in ("data/anything.py", "coursehub/private/notes.md", "tests/account.json",
                      "docs/record.pdf", "tools/notes.txt", "docs/~$export.docx",
-                     "tests/export.csv", "docs/backup/notes.md", "ui/data/app.js", "anything.py"):
+                     "tests/export.csv", "docs/backup/notes.md", "ui/data/app.js", "anything.py",
+                     ".github/workflows/deploy.yml"):
             self.assertFalse(path_allowed(path))
 
     def test_content_findings_report_only_rule_and_line(self):

@@ -1,0 +1,67 @@
+# Only the explicitly authorized review branch; no deployment or artifact upload.
+name: CourseHub offline review
+
+on:
+  push:
+    branches: [dot/coursehub-review-20270102]
+    paths:
+      - '.github/workflows/coursehub-offline-review.yml'
+      - 'app.py'
+      - 'coursehub/**'
+      - 'tools/**'
+      - 'tests/**'
+      - 'docs/**'
+      - 'README.md'
+      - 'README.en.md'
+      - '.gitignore'
+      - '.gitattributes'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: coursehub-offline-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  synthetic-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      PYTHONNOUSERSITE: '1'
+      PYTHONPATH: ''
+      COURSEHUB_TEST_INDEX: ''
+      CI_HEAD: ${{ github.sha }}
+    steps:
+      # v4.2.2 pinned to its official tag commit. Full history is mandatory.
+      - name: Checkout selected commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Verify runner and exact commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CI_HEAD"
+          test "$(git rev-parse --is-shallow-repository)" = false
+          printf 'Review commit: %s\n' "$CI_HEAD"
+          python3 -I -S -B -X utf8 -c 'import sys, sqlite3, zlib; assert sys.version_info >= (3, 11); assert sqlite3.connect(":memory:").execute("select json_valid(?)", ("{}",)).fetchone()==(1,); print(sys.version.split()[0], sqlite3.sqlite_version, zlib.ZLIB_VERSION)'
+
+      - name: Offline CLI and crash-recovery regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          # These tests call the actual isolated demo/selfcheck/notice/revision/
+          # review/transaction CLI. Fault tests use fictional temporary SQLite.
+          python3 -B -X utf8 -m unittest -v \
+            tests.test_offline_replay tests.test_notice_audit tests.test_revision_audit \
+            tests.test_review_demo tests.test_transaction_demo tests.test_publication_check
+
+      - name: Committed-history privacy preflight (no publication)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -S -B -X utf8 tools/replay_cli.py release-check --repo "$GITHUB_WORKSPACE" --head "$CI_HEAD"

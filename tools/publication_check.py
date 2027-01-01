@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ROOT_NAMES = frozenset((".gitignore", ".gitattributes", "README.md", "README.en.md",
                         "LICENSE", "Receiver.cs", "app.py", "open_hub.pyw",
-                        "build.ps1", "requirements.txt"))
+                        "build.ps1", "requirements.txt", ".github/workflows/coursehub-offline-review.yml"))
 # Exact flat names from the older public layout; never allow arbitrary root files.
 HISTORICAL_NAMES = frozenset(("core.py", "delivery.py", "extract.py", "library.py",
                               "monitor.py", "qqcache.py", "runtime.py", "school.py",

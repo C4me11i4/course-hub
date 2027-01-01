@@ -63,3 +63,10 @@ release-check 只接受显式选中的 CourseHub Git 根目录，并检查候选
 该入口运行 12 个实际故障/重放场景，包括写任务后、写审计及回执后故障注入、并发写锁、另一连接确认导致过时、撤销失败、重复确认、版本恢复相同值仍拒绝旧预览。另在 unittest 中强制退出真实子进程并重新打开临时 SQLite，核对数据库自己恢复事务前快照，再重试一次。链式审计用于检查本机记录和投影一致性，未独立锚定，不防有能力重算整库历史的攻击者。没有真实可信平台身份、生产数据迁移、共享确认 UI 或生产事务，严禁以演示断言代替实际授权。
 
 源代码分发候选见 [OFFLINE-BUNDLE.md](OFFLINE-BUNDLE.md)。它不是原生接收器 EXE 或正式发布。
+
+审阅分支的离线 CI 使用现有六组诊断 unittest（真实 CLI、恢复故障及隐私负例），随后执行固定提交的完整历史发布检查。标准库即可运行，无下载依赖、真实通知或部署。复现命令：
+
+```powershell
+python -B -X utf8 -m unittest -v tests.test_offline_replay tests.test_notice_audit tests.test_revision_audit tests.test_review_demo tests.test_transaction_demo tests.test_publication_check
+python -I -S -B -X utf8 tools/replay_cli.py release-check --repo <完整开发仓库路径>
+```
