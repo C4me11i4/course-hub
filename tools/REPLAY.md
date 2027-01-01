@@ -47,6 +47,7 @@ python -I -S -B -X utf8 tools/replay_cli.py revision-audit
 python -I -S -B -X utf8 tools/replay_cli.py review-demo
 python -I -S -B -X utf8 tools/replay_cli.py review-demo --html
 python -I -S -B -X utf8 tools/replay_cli.py transaction-demo
+python -I -S -B -X utf8 tools/replay_cli.py reminder-preview
 python -I -S -B -X utf8 tools/replay_cli.py release-check --repo <完整开发仓库路径>
 ```
 
@@ -67,6 +68,6 @@ release-check 只接受显式选中的 CourseHub Git 根目录，并检查候选
 审阅分支的离线 CI 使用现有六组诊断 unittest（真实 CLI、恢复故障及隐私负例），随后执行固定提交的完整历史发布检查。标准库即可运行，无下载依赖、真实通知或部署。复现命令：
 
 ```powershell
-python -B -X utf8 -m unittest -v tests.test_offline_replay tests.test_notice_audit tests.test_revision_audit tests.test_review_demo tests.test_transaction_demo tests.test_publication_check
+python -B -X utf8 -m unittest -v tests.test_offline_replay tests.test_notice_audit tests.test_revision_audit tests.test_review_demo tests.test_transaction_demo tests.test_reminder_preview tests.test_publication_check
 python -I -S -B -X utf8 tools/replay_cli.py release-check --repo <完整开发仓库路径>
 ```

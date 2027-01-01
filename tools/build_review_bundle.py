@@ -12,6 +12,7 @@ KIT = "tools/offline-replay-1.0.0/"
 FIXED = ("LICENSE", "tools/REPLAY.md", "tools/replay_cli.py", "tools/notice_audit.py",
          "tools/notice_audit_demo.py", "tools/revision_guard.py", "tools/revision_audit_demo.py",
          "tools/review_demo.py", "tools/preview_transaction.py", "tools/transaction_demo.py",
+         "tools/reminder_preview.py", "tools/REMINDER-PREVIEW.md",
          "tools/publication_check.py", "tools/OFFLINE-BUNDLE.md")
 
 

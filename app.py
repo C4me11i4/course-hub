@@ -4,7 +4,7 @@ import sys
 # Route diagnostics before importing any receiver, live runtime, HTTP server, or settings.
 if __name__ == "__main__" and "--offline-replay" in sys.argv[1:]:
     if sys.argv[1] != "--offline-replay":
-        print("Use app.py --offline-replay {demo,selfcheck,notice-audit,revision-audit,review-demo,transaction-demo,release-check} without service options", file=sys.stderr)
+        print("Use app.py --offline-replay {demo,selfcheck,notice-audit,revision-audit,review-demo,transaction-demo,reminder-preview,release-check} without service options", file=sys.stderr)
         raise SystemExit(2)
     import runpy
     from pathlib import Path

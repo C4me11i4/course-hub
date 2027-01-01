@@ -13,7 +13,7 @@ def main(argv):
         description="Synthetic replay or explicit committed-source review. No live course task access.",
     )
     cli.add_argument("mode", choices=("demo", "selfcheck", "notice-audit", "revision-audit",
-                                     "review-demo", "transaction-demo", "release-check"))
+                                     "review-demo", "transaction-demo", "reminder-preview", "release-check"))
     cli.add_argument("--html", action="store_true", help="static HTML for review-demo only")
     cli.add_argument("--repo", help="explicitly chosen CourseHub Git checkout for release-check")
     cli.add_argument("--head", help="commit SHA for release-check (default HEAD)")
@@ -31,6 +31,7 @@ def main(argv):
         "revision-audit": [KIT.parent / "revision_audit_demo.py"],
         "review-demo": [KIT.parent / "review_demo.py", *(["--html"] if args.html else [])],
         "transaction-demo": [KIT.parent / "transaction_demo.py"],
+        "reminder-preview": [KIT.parent / "reminder_preview.py"],
         "release-check": [KIT.parent / "publication_check.py", "--repo", args.repo or "",
                           "--head", args.head or "HEAD"],
     }[args.mode]

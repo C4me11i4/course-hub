@@ -58,7 +58,7 @@ jobs:
           # review/transaction CLI. Fault tests use fictional temporary SQLite.
           python3 -B -X utf8 -m unittest -v \
             tests.test_offline_replay tests.test_notice_audit tests.test_revision_audit \
-            tests.test_review_demo tests.test_transaction_demo tests.test_publication_check
+            tests.test_review_demo tests.test_transaction_demo tests.test_reminder_preview tests.test_publication_check
 
       - name: Committed-history privacy preflight (no publication)
         shell: bash

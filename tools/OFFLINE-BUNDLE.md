@@ -12,9 +12,11 @@ python -I -S -B -X utf8 tools/replay_cli.py notice-audit
 python -I -S -B -X utf8 tools/replay_cli.py revision-audit
 python -I -S -B -X utf8 tools/replay_cli.py review-demo
 python -I -S -B -X utf8 tools/replay_cli.py transaction-demo
+python -I -S -B -X utf8 tools/replay_cli.py reminder-preview
 ```
 
 Expected: 128 original checks and 24 sealed kit files; 43 notice and 25 revision checks; 12 evidence rows; 12 transaction scenarios. The transaction mode uses and removes its own temporary SQLite stores, not a user-selected database.
+The [reminder preview](REMINDER-PREVIEW.md) adds six fictional phases (create, reschedule, redelivery, cancel, conflicting cursor and ambiguous original). It emits only stdout JSON with a VTODO preview, not a delivered reminder or an imported calendar.
 
 `BUNDLE-MANIFEST.json` lists the committing SHA and SHA-256/byte length for every other archive member. Compare it with the supplied archive SHA before reuse. A release check requires an explicit full CourseHub Git checkout: `tools/replay_cli.py release-check --repo <trusted checkout>`. The extracted bundle is not itself a complete Git checkout. See [REPLAY.md](REPLAY.md) for mode details.
 
